@@ -5,6 +5,14 @@ cd $APP_ROOT
 # Currently the recipe is beta.
 composer config minimum-stability dev
 
+# Drupal CMS 1.2 recipe metadata is incompatible with Drupal Core 11.5+.
+jq '.conflict["drupal/core"] = ">=11.5" |
+    .conflict["drupal/core-composer-scaffold"] = ">=11.5" |
+    .conflict["drupal/core-project-message"] = ">=11.5" |
+    .conflict["drupal/core-recipe-unpack"] = ">=11.5" |
+    .conflict["drupal/core-vendor-hardening"] = ">=11.5"' \
+    composer.json > composer.json.tmp && mv composer.json.tmp composer.json
+
 # Get FlowDrop UI and FlowDrop UI Agents (use 1.0.x-dev to match local dev branches)
 # Select the AI branch before the first install so its patches apply.
 # Tool beta releases removed the entity tools required by the demo and its patches.
